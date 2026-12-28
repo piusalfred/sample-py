@@ -1,0 +1,48 @@
+[project]
+name = "{{ cookiecutter.project_name }}"
+version = "0.1.0"
+description = {{ cookiecutter.description | tojson }}
+readme = "README.md"
+license = "BSD-2-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+{{ cookiecutter.cli_name }} = "{{ cookiecutter.package_name }}.main:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
+]
+notebooks = [
+    "marimo>=0.26.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv]
+default-groups = ["dev", "notebooks"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# marimo cells are anonymous functions whose last bare expression is the output.
+"notebooks/**" = ["B018", "D103"]
+"tests/**" = ["D103"]
+
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]

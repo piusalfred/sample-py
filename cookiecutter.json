@@ -1,0 +1,8 @@
+{
+  "project_name": "my-project",
+  "package_name": "{{ cookiecutter.project_name.lower().replace('-', '_').replace(' ', '_') }}",
+  "cli_name": "{{ cookiecutter.project_name }}",
+  "description": "A Python project",
+  "author_name": "Pius Alfred",
+  "python_version": "3.15"
+}
